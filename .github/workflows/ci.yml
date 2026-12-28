@@ -1,0 +1,42 @@
+# Testes do explainable-credit-lab, 100% offline e sem chave de IA.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testar:
+    name: Qualidade e testes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar o repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o projeto
+        run: python -m pip install -e ".[dev]"
+
+      - name: Tornar os hooks executáveis
+        run: chmod +x .claude/hooks/verificar-segredos.sh .claude/hooks/verificar_segredos.py .claude/hooks/verificar-comandos.sh .claude/hooks/verificar_comandos.py scripts/validar_repo.py
+
+      - name: Verificar estilo
+        run: ruff check src tests scripts .claude/hooks
+
+      - name: Validar integridade do repositório
+        run: python scripts/validar_repo.py
+
+      - name: Executar testes
+        run: pytest
+
+      - name: Exercitar a CLI
+        run: |
+          python -m explainable_credit_lab gerar-dados
+          python -m explainable_credit_lab treinar
+          python -m explainable_credit_lab avaliar --arquivo dados/exemplo_proposta.json
+          python -m explainable_credit_lab parecer --tipo proposta --arquivo dados/exemplo_proposta.json --sem-ia
+          python -m explainable_credit_lab parecer --tipo carteira --sem-ia

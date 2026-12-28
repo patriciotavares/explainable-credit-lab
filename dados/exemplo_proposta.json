@@ -1,0 +1,13 @@
+{
+  "id_proposta": "PROP-EXEMPLO",
+  "renda_mensal": 6500.0,
+  "comprometimento_renda": 0.32,
+  "valor_solicitado": 18000.0,
+  "prazo_meses": 24,
+  "tempo_relacionamento_meses": 36,
+  "atrasos_12m": 0,
+  "score_externo": 680,
+  "possui_garantia": 0,
+  "faixa_etaria": "35-44",
+  "regiao": "Sudeste"
+}
